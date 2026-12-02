@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Krmicek — Python, data and computer vision</title>
+<meta name="description" content="Roman Krmicek: MSc Computer Science with AI (Distinction), Keele. Python data tooling, computer vision and web development in Stoke-on-Trent.">
+<link rel="canonical" href="https://romankrmicek.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://romankrmicek.com/">
+<meta property="og:title" content="Roman Krmicek — Python, data and computer vision">
+<meta property="og:description" content="MSc Computer Science with AI (Distinction). A face- and gaze-aware vending prototype, supplier-feed tooling you can run in the browser, and sites for local businesses.">
+<meta property="og:image" content="https://romankrmicek.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f4a37">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Roman Krmicek","url":"https://romankrmicek.com/","jobTitle":"E-commerce Administrator","worksFor":{"@type":"Organization","name":"Tegiwa"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Keele University"},"address":{"@type":"PostalAddress","addressLocality":"Stoke-on-Trent","addressCountry":"GB"},"knowsAbout":["Python","Computer vision","Machine learning","Data engineering","Web development"]}</script>
+<style>
+/* VOICE: a seasonal "edition" of one engineer's work: confident, specific, every claim checkable.
+   IDEA: an edition catalogue in British racing green, the colour of the car-parts world Roman works in.
+   PICTURE: a live skills graph. Projects and the skills they use, pulled together by forces; hover traces, drag nodes.
+   COLOUR and TYPE: racing green frame, deep pit-lane green map, chalk ink, brake-caliper orange. Archivo + JetBrains Mono.
+   LAYOUT: hero (vertical name, cards, graph), fixed dotted index, numbered sections with real evidence and two live demos. */
+:root{color-scheme:dark;--g:#0f4a37;--g2:#155a44;--night:#05211a;--panel:rgba(255,255,255,.06);--pl:rgba(244,241,234,.18);--ink:#f4f1ea;--mute:#bcd3c7;--dim:#86ab9b;--acc:#ff6a2b;--acc2:#ffc9ad;--deep:#04170f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--g);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:500}
+p{margin:0}
+a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--acc);color:#1a0b04;padding:8px 12px;z-index:50;border-radius:6px}.skip:focus{left:8px}
+
+.top{position:sticky;top:0;z-index:20;background:var(--g);border-bottom:1px solid rgba(244,241,234,.12)}
+.top .in{display:flex;align-items:center;gap:20px;height:48px;padding:0 14px}
+.brand{font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+.brand span{color:var(--dim);margin-left:6px;font-weight:500}
+.top .sp{flex:1}
+.top a.plain{font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.cta{background:var(--acc);color:#1a0b04;text-decoration:none;font-weight:600;font-size:14px;padding:8px 16px;border-radius:99px;white-space:nowrap}
+
+.hero{display:grid;grid-template-columns:132px 236px minmax(0,1fr);gap:8px;padding:8px;height:calc(100vh - 48px);min-height:640px;max-height:900px}
+.word{position:relative;overflow:hidden}
+.word b{position:absolute;left:22px;bottom:0;transform:rotate(-90deg) translateY(100%);transform-origin:left bottom;font-weight:800;font-size:clamp(120px,17vh,158px);line-height:.8;letter-spacing:-.045em;white-space:nowrap}
+.word small{position:absolute;left:0;bottom:8px;writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;color:var(--mute);white-space:nowrap}
+.cards{display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.card{border:1px solid var(--pl);padding:10px;font-size:12px;line-height:1.4}
+.card h1{font:600 17px/1.2 Archivo,sans-serif;margin-bottom:6px}
+.card .who{color:var(--mute)}
+.card ol{list-style:none;margin:0;padding:0}
+.card li a{display:flex;justify-content:space-between;text-decoration:none;padding:2px 0}
+.card li a:hover{color:var(--acc)}
+.card li a span{color:var(--dim)}
+.stat{display:flex;flex-direction:column;gap:2px}
+.stat b{font:600 22px/1.1 Archivo,sans-serif;color:var(--ink)}
+.stat span{color:var(--mute)}
+.card.grow{flex:1;display:flex;flex-direction:column;justify-content:flex-end}
+#nn{display:block}
+.map{position:relative;background:var(--night);overflow:hidden}
+.map canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.map .hint{position:absolute;left:14px;bottom:12px;right:14px;font-size:12px;color:var(--dim);pointer-events:none;display:flex;gap:18px;flex-wrap:wrap}
+.map .hint i{display:inline-block;width:9px;height:9px;border:1.5px solid var(--ink);margin-right:6px;vertical-align:-1px}
+.map .hint i.d{border-radius:50%;background:var(--mute);border:0}
+
+.side{position:fixed;left:12px;top:50%;transform:translateY(-50%);z-index:15;font-size:12px;opacity:0;pointer-events:none;transition:opacity .3s}
+.side.shown{opacity:1;pointer-events:auto}
+.side a{display:flex;justify-content:space-between;gap:18px;width:132px;text-decoration:none;color:var(--mute);padding:4px 0}
+.side a i{width:6px;height:6px;border-radius:50%;border:1px solid currentColor;margin-top:6px;flex:none}
+.side a.on{color:var(--ink)}.side a.on i{background:var(--acc);border-color:var(--acc)}
+
+main{padding:0 max(16px,3vw) 0 max(16px,184px)}
+.sec{position:relative;padding:clamp(70px,10vw,130px) 0 30px}
+.burst{position:absolute;left:0;right:0;top:0;height:460px;pointer-events:none}
+.burst svg{width:100%;height:100%}
+.sec h2{position:relative;font-size:clamp(52px,8.5vw,118px);line-height:.95;letter-spacing:-.04em;font-weight:600;margin:clamp(100px,14vw,210px) 0 18px clamp(0px,6vw,100px)}
+.sec h2 sup{font:14px "JetBrains Mono",monospace;color:var(--acc);vertical-align:top;margin-left:6px;letter-spacing:0}
+.intro{position:relative;max-width:56ch;font-size:19px;color:var(--mute);margin:0 0 44px clamp(0px,6vw,100px)}
+.block{background:var(--panel);border:1px solid var(--pl);padding:clamp(16px,2.4vw,28px);margin-bottom:14px}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.block h3{font-size:22px;font-weight:600;display:flex;gap:10px;align-items:baseline;margin-bottom:8px}
+.block h3::before{content:"";width:7px;height:7px;background:var(--acc);flex:none;transform:translateY(-4px)}
+.block p{color:var(--mute);font-size:17px;line-height:1.5;margin:0 0 12px;max-width:60ch}
+.block p strong{color:var(--ink);font-weight:600}
+.tag{display:inline-block;font:11px "JetBrains Mono",monospace;color:var(--acc2);margin-bottom:10px}
+.btn{display:inline-flex;align-items:center;min-height:38px;padding:8px 14px;border-radius:8px;background:var(--deep);color:var(--ink);font:12.5px "JetBrains Mono",monospace;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.btn:hover{border-color:var(--acc)}
+.btn.hot{background:var(--acc);color:#1a0b04;font-weight:500}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--pl);border:1px solid var(--pl);margin:6px 0 14px}
+.kv div{background:var(--g);padding:14px}
+.kv b{display:block;font:600 clamp(24px,3vw,34px)/1 Archivo,sans-serif;letter-spacing:-.02em;white-space:nowrap}
+.kv span{display:block;font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.cols3 h4,.cols2 h4{margin:0 0 6px;font:500 12px "JetBrains Mono",monospace;color:var(--acc2)}
+.cols3 p,.cols2 p{font-size:15.5px;margin:0}
+.cols2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fig{background:var(--deep);border-radius:10px;padding:14px;position:relative}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption,.cap{font:12px "JetBrains Mono",monospace;color:var(--dim);margin-top:8px}
+figure{margin:0}
+.code{background:var(--deep);border-radius:10px;padding:14px;font:12.5px/1.6 "JetBrains Mono",monospace;color:#e7efe9}
+.code pre{margin:0;overflow-x:auto}
+.k{color:var(--acc)}.s{color:var(--acc2)}.c{color:#6f9585}
+ul.ticks{margin:0;padding:0;list-style:none}
+ul.ticks li{padding:7px 0 7px 22px;position:relative;color:var(--mute);font-size:15.5px;border-top:1px solid rgba(244,241,234,.08)}
+ul.ticks li:first-child{border-top:0}
+ul.ticks li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:2px;background:var(--acc)}
+ul.ticks li b{color:var(--ink);font-weight:600}
+
+/* vending sim */
+.sim{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;background:var(--deep);border-radius:12px;padding:10px;user-select:none}
+.zone{border:1px solid rgba(244,241,234,.12);border-radius:10px;padding:10px 8px 18px;min-height:150px;display:flex;flex-direction:column;gap:6px;cursor:crosshair;position:relative;transition:border-color .15s,background .15s;touch-action:none}
+.zone .zl{font:11px "JetBrains Mono",monospace;color:var(--dim);display:flex;justify-content:space-between}
+.zone .item{background:rgba(244,241,234,.06);border-radius:6px;padding:6px 8px;font-size:13.5px;display:flex;justify-content:space-between;gap:6px}
+.zone .item small{color:var(--dim);font-size:11px;white-space:nowrap}
+.zone.look{border-color:var(--acc);background:rgba(255,106,43,.07)}
+.zone .fix{position:absolute;left:8px;right:8px;bottom:8px;height:4px;border-radius:4px;background:rgba(244,241,234,.1);overflow:hidden}
+.zone .fix b{display:block;height:100%;width:0;background:var(--acc)}
+.recs{background:var(--deep);border-radius:12px;padding:12px 14px}
+.recs .who{display:flex;justify-content:space-between;font:12px "JetBrains Mono",monospace;color:var(--dim);margin-bottom:8px}
+.recs ol{margin:0;padding:0;list-style:none}
+.recs li{display:grid;grid-template-columns:minmax(0,1fr) 90px 44px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(244,241,234,.08);font-size:14.5px}
+.recs li:first-child{border-top:0}
+.recs .bar{height:6px;border-radius:6px;background:rgba(244,241,234,.1);overflow:hidden}.recs .bar b{display:block;height:100%;background:var(--acc)}
+.recs .sc{font:12px "JetBrains Mono",monospace;color:var(--mute);text-align:right}
+.log{font:11.5px/1.6 "JetBrains Mono",monospace;color:var(--dim);margin-top:10px;max-height:96px;overflow:auto;border-top:1px solid rgba(244,241,234,.08);padding-top:8px}
+.log .ev{color:var(--acc2)}
+
+/* feednorm demo */
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font:12px "JetBrains Mono",monospace;background:transparent;color:var(--mute);border:1px solid var(--pl);border-radius:99px;padding:8px 14px;min-height:38px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--g);border-color:var(--ink)}
+.demohead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.panes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.pane{display:flex;flex-direction:column;background:var(--deep);border-radius:10px;overflow:hidden}
+.pane label,.pane .lab{display:flex;justify-content:space-between;font:11px "JetBrains Mono",monospace;color:var(--dim);padding:8px 12px;border-bottom:1px solid rgba(244,241,234,.08)}
+.pane textarea{flex:1;min-height:210px;resize:vertical;background:transparent;color:#e7efe9;border:0;padding:10px 12px;font:12.5px/1.6 "JetBrains Mono",monospace;white-space:pre;overflow:auto}
+.out{grid-column:1/-1}
+.out .tbl{overflow-x:auto;max-height:320px}
+.out table{border-collapse:collapse;width:100%;font:12.5px "JetBrains Mono",monospace}
+.out th,.out td{padding:7px 12px;text-align:left;border-bottom:1px solid rgba(244,241,234,.08);white-space:nowrap}
+.out th{color:var(--acc2);font-weight:500;position:sticky;top:0;background:var(--deep)}
+.out td.n{text-align:right}
+.status{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:12px;font:12px "JetBrains Mono",monospace;color:var(--mute)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--dim);display:inline-block;margin-right:6px}
+.dot.ok{background:#7ee0a6}.dot.busy{background:var(--acc);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.warn{color:var(--acc2)}
+.empty{padding:24px 12px;color:var(--dim);font:12.5px "JetBrains Mono",monospace}
+
+.tl div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:14px;padding:14px 0;border-top:1px solid var(--pl);font-size:16px}
+.tl div:first-child{border-top:0}
+.tl em{font:normal 12px "JetBrains Mono",monospace;color:var(--acc);white-space:nowrap;padding-top:4px}
+.tl small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{font:11.5px "JetBrains Mono",monospace;color:var(--mute);border:1px solid var(--pl);border-radius:99px;padding:3px 9px}
+
+.contact{margin:70px 0 0;padding:clamp(60px,9vw,110px) 0 40px;border-top:1px solid var(--pl)}
+.contact h2{font-size:clamp(46px,7vw,100px);line-height:.95;letter-spacing:-.04em;font-weight:600;max-width:13ch;margin-left:0}
+.contact .lead{font-size:19px;color:var(--mute);margin:18px 0 28px;max-width:50ch}
+form.cf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:760px}
+form.cf label{display:flex;flex-direction:column;gap:6px;font:12px "JetBrains Mono",monospace;color:var(--mute)}
+form.cf .full{grid-column:1/-1}
+form.cf input,form.cf textarea{font:16px Archivo,sans-serif;color:var(--ink);background:var(--deep);border:1px solid var(--pl);border-radius:8px;padding:12px 14px;min-height:48px}
+form.cf textarea{min-height:140px;resize:vertical}
+form.cf button{justify-self:start;background:var(--acc);color:#1a0b04;border:0;border-radius:99px;font:600 15px Archivo,sans-serif;padding:14px 26px;min-height:48px;cursor:pointer}
+.hp{position:absolute;left:-9999px}
+#cfmsg{font:13px "JetBrains Mono",monospace;color:var(--acc2);align-self:center}
+footer{padding:44px 0 30px;font-size:12px;color:var(--dim);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:1200px){.split{grid-template-columns:1fr}}
+@media (max-width:1000px){
+ .hero{grid-template-columns:1fr 1fr;height:auto;max-height:none;min-height:0}
+ .word{grid-column:1/-1}
+ .word b{position:static;transform:none;display:block;font-size:clamp(72px,18vw,150px);line-height:.9}
+ .word small{position:static;writing-mode:horizontal-tb;transform:none;display:block;margin-top:8px}
+ .map{grid-column:1/-1;grid-row:3;aspect-ratio:4/3}
+ .cards{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+ .side{display:none}
+ main{padding:0 16px}
+ .sec h2,.intro{margin-left:0}
+ .sim{grid-template-columns:1fr}
+}
+@media (max-width:700px){.burst{display:none}.sec h2{margin-top:40px}#nn{display:none}.panes,.cols3,.cols2,form.cf{grid-template-columns:1fr}.map{aspect-ratio:1/1.1}.top a.plain{display:none}.tl div{grid-template-columns:1fr;gap:2px}.zone{min-height:170px}.recs li{grid-template-columns:minmax(0,1fr) 60px 40px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+ <a class="brand" href="#top">Roman Krmicek <span>Portfolio</span></a>
+ <span class="sp"></span>
+ <a class="plain" href="#dissertation">Dissertation</a>
+ <a class="plain" href="#data-tools">Live demo</a>
+ <a class="cta" href="#contact">Get in touch</a>
+</div></header>
+
+<div class="hero" id="top">
+ <div class="word" aria-hidden="true"><b>Roman</b><small>Python · data · computer vision · Stoke-on-Trent</small></div>
+ <div class="cards mono">
+  <div class="card"><h1>Roman Krmicek</h1><p class="who">MSc Computer Science with AI. I build Python tools that clean up messy data, and prototypes that see.</p></div>
+  <div class="card"><ol id="toc"></ol></div>
+  <div class="card stat"><b>Distinction</b><span>MSc Computer Science with AI, Keele</span></div>
+  <div class="card stat"><b>First</b><span>MSc dissertation: face and gaze-aware vending prototype</span></div>
+  <div class="card grow stat"><svg viewBox="0 0 200 100" aria-hidden="true" style="flex:1;width:100%;min-height:70px;margin-bottom:8px" id="nn"></svg><b>0.12 s</b><span>full vision loop per frame on a CPU, no GPU</span></div>
+ </div>
+ <div class="map" id="map" aria-label="Interactive graph of projects and the skills each uses">
+  <canvas id="mapcv"></canvas>
+  <div class="hint mono"><span><i></i>projects</span><span><i class="d"></i>skills</span><span>hover to trace · drag a node · click a project</span></div>
+ </div>
+</div>
+
+<nav class="side mono" id="side" aria-label="Sections"></nav>
+
+<main id="main">
+
+<section class="sec" id="dissertation">
+ <div class="burst" aria-hidden="true"></div>
+ <h2>Dissertation<sup>01</sup></h2>
+ <p class="intro">A vending machine that recognises a returning customer, watches which shelf they look at, and suggests something they’re likely to want. Built in Python on an ordinary webcam and CPU. Graded a First.</p>
+
+ <div class="block">
+  <div class="split">
+   <div>
+    <span class="tag">MSc Project · Keele University · 2025</span>
+    <h3>AI-powered personalised vending machine</h3>
+    <p>Vending machines treat everyone the same. The question was whether real-time personalisation, the kind online shops take for granted, could run on <strong>cheap hardware with no cloud</strong>.</p>
+    <p>Three modules run in one loop. Face recognition encodes each face as a 128-dimension vector and matches returning users by distance. Gaze tracking splits the shelf into left, centre and right, and only counts a look after <strong>0.7 seconds</strong> so glances don’t trigger anything. A recommender turns those looks into interest scores that decay over time and ranks products by category interest, direct attention, purchase history and recency.</p>
+    <div class="btns"><a class="btn hot" href="#sim">Try the recommender</a><a class="btn" href="/assets/dissertation-poster.pdf">Project poster (PDF)</a></div>
+   </div>
+   <figure class="fig">
+    <svg viewBox="0 0 600 330" role="img" aria-label="Pipeline: webcam to face recognition and gaze tracking, into the recommender with local profiles, out to a product suggestion">
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#86ab9b"/></marker></defs>
+     <g font-family="JetBrains Mono, monospace" font-size="12" fill="#f4f1ea">
+      <rect x="8" y="135" width="92" height="60" rx="8" fill="none" stroke="#f4f1ea"/><text x="54" y="161" text-anchor="middle">Webcam</text><text x="54" y="178" text-anchor="middle" fill="#86ab9b" font-size="10.5">frames</text>
+      <rect x="138" y="40" width="164" height="78" rx="8" fill="#155a44"/><text x="220" y="66" text-anchor="middle">Face recognition</text><text x="220" y="85" text-anchor="middle" fill="#bcd3c7" font-size="10.5">128-d encoding</text><text x="220" y="101" text-anchor="middle" fill="#bcd3c7" font-size="10.5">match ≤ 0.50 distance</text>
+      <rect x="138" y="212" width="164" height="78" rx="8" fill="#155a44"/><text x="220" y="238" text-anchor="middle">Gaze tracking</text><text x="220" y="257" text-anchor="middle" fill="#bcd3c7" font-size="10.5">left · centre · right</text><text x="220" y="273" text-anchor="middle" fill="#bcd3c7" font-size="10.5">fixation ≥ 0.7 s</text>
+      <rect x="340" y="112" width="160" height="104" rx="8" fill="#ff6a2b"/><text x="420" y="142" text-anchor="middle" fill="#1a0b04" font-weight="600">Recommender</text><text x="420" y="162" text-anchor="middle" fill="#1a0b04" font-size="10.5">decaying interest</text><text x="420" y="178" text-anchor="middle" fill="#1a0b04" font-size="10.5">category · item</text><text x="420" y="194" text-anchor="middle" fill="#1a0b04" font-size="10.5">history · recency</text>
+      <rect x="356" y="252" width="128" height="52" rx="8" fill="none" stroke="#86ab9b" stroke-dasharray="4 4"/><text x="420" y="274" text-anchor="middle" font-size="11">Local profiles</text><text x="420" y="291" text-anchor="middle" fill="#86ab9b" font-size="10.5">JSON + CSV logs</text>
+      <rect x="520" y="134" width="74" height="60" rx="8" fill="none" stroke="#f4f1ea"/><text x="557" y="160" text-anchor="middle" font-size="11">Product</text><text x="557" y="176" text-anchor="middle" font-size="11">pick</text>
+     </g>
+     <g stroke="#86ab9b" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+      <path d="M100 155 C120 140 120 90 136 82"/><path d="M100 175 C120 190 120 245 136 250"/>
+      <path d="M302 79 C324 79 324 140 338 148"/><path d="M302 251 C324 251 324 190 338 182"/>
+      <path d="M420 216 L420 250"/><path d="M500 164 L518 164"/>
+     </g>
+    </svg>
+    <figcaption>System architecture, redrawn from the dissertation. Everything runs locally; no frames leave the machine.</figcaption>
+   </figure>
+  </div>
+ </div>
+
+ <div class="kv">
+  <div><b>≈80%</b><span>face recognition accuracy in controlled tests (target ≥80%)</span></div>
+  <div><b>≈70%</b><span>gaze direction accuracy, left / centre / right (target ≥70%)</span></div>
+  <div><b>0.03 s</b><span>face recognition per frame, about 33 FPS</span></div>
+  <div><b>0.12 s</b><span>full loop per frame, about 8 FPS, against a 5 s target</span></div>
+  <div><b>&lt;35%</b><span>CPU on an i7-9700K, 1.2 GB RAM, no GPU</span></div>
+ </div>
+
+ <div class="block" id="sim">
+  <div class="demohead">
+   <div><span class="tag">Interactive · runs in your browser</span><h3>The recommender, without the camera</h3>
+   <p>Hover over a shelf (or hold your finger on it) to “look” at it. A look counts after 0.7 s, interest builds with how long you look and fades over time, and the ranking blends category interest, the item itself, purchases and recency. Simplified from the dissertation’s scoring, with a sample catalogue.</p></div>
+   <div class="seg"><button type="button" id="simbuy">Buy top pick</button><button type="button" id="simreset">Reset profile</button></div>
+  </div>
+  <div class="sim">
+   <div class="shelf" id="shelf"></div>
+   <div class="recs" aria-live="polite"><div class="who"><span>user: returning customer</span><span id="simlook">not looking</span></div><ol id="recs"></ol><div class="log" id="simlog"></div></div>
+  </div>
+ </div>
+
+ <div class="cols3 block">
+  <div><h4>Privacy by design</h4><p>Faces of the researcher and consenting family only, processed and stored locally, deleted after evaluation. GDPR and ethics checklist approved before any data was collected.</p></div>
+  <div><h4>What tuning fixed</h4><p>Dropping the match threshold from 0.60 to 0.50 kept people recognised when they turned their head. Downscaling frames cut the pixels processed by about 75%, and buffered logging removed latency spikes.</p></div>
+  <div><h4>What I’d change</h4><p>Rightward looks registered less reliably than leftward ones. Next time: a per-user calibration step and head-pose estimation, plus a mode that shows the exact item looked at, not only related ones.</p></div>
+ </div>
+</section>
+
+<section class="sec" id="data-tools">
+ <div class="burst" aria-hidden="true"></div>
+ <h2>Data tools<sup>02</sup></h2>
+ <p class="intro">At Tegiwa, a performance car parts retailer, every supplier sends product data in a different shape. These are the tools I built to make it one shape and get it into the shop.</p>
+
+ <div class="block" id="demo">
+  <div class="demohead">
+   <div><span class="tag">Live · runs in your browser</span><h3>feednorm</h3>
+   <p>One engine, one small YAML config per supplier. A new supplier means writing a config, not new code. Pick a sample supplier, edit the data or the config, and watch the output change. This is a cut-down version of the engine with made-up sample data.</p></div>
+   <div class="seg" role="group" aria-label="Sample supplier"><button type="button" data-s="a" aria-pressed="true">Supplier A · CSV</button><button type="button" data-s="b" aria-pressed="false">Supplier B · semicolons, euros</button></div>
+  </div>
+  <div class="panes">
+   <div class="pane"><label for="csvin"><span>supplier_feed.csv</span><span>raw</span></label><textarea id="csvin" spellcheck="false"></textarea></div>
+   <div class="pane"><label for="cfgin"><span>config.yaml</span><span>edit me</span></label><textarea id="cfgin" spellcheck="false"></textarea></div>
+   <div class="pane out"><div class="lab"><span>normalised output</span><span id="counts"></span></div><div class="tbl" id="outtbl"><div class="empty">Starting the engine…</div></div></div>
+  </div>
+  <div class="status"><span id="pystat"><span class="dot"></span>Engine not started</span><button class="btn hot" type="button" id="runbtn">Run engine</button><span id="warns" class="warn"></span></div>
+ </div>
+
+ <div class="cols2">
+  <div class="block">
+   <span class="tag">Python · Shopify Admin API</span><h3>Shopify sync tool</h3>
+   <p>Takes feednorm’s clean output and pushes it into the live Shopify store, so price and product updates that used to be done one by one in the admin go through in bulk, the same way every time.</p>
+   <ul class="ticks"><li><b>Input:</b> normalised product rows from feednorm</li><li><b>Output:</b> created and updated products in the live store</li><li><b>Replaces:</b> manual edits in the Shopify admin</li></ul>
+  </div>
+  <div class="block">
+   <span class="tag">Python standard library · SQLite · REST</span><h3>XRP price tracker</h3>
+   <p>A personal project collecting market data so a prediction model can be tested properly later, not on a few days of numbers.</p>
+   <ul class="ticks"><li><b>Collects</b> candles at five intervals from a public exchange API into SQLite, with idempotent upserts</li><li><b>Adds</b> news headlines and alert rules on every pass</li><li><b>Serves</b> a local dashboard and a baseline to beat before any model</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="web">
+ <div class="burst" aria-hidden="true"></div>
+ <h2>Web<sup>03</sup></h2>
+ <p class="intro">I run Human Creation, building websites for small businesses around Stoke-on-Trent. Hand-written HTML, CSS and JavaScript, deployed on Netlify.</p>
+ <div class="cols2">
+  <div class="block">
+   <span class="tag">Live client site</span><h3>Jessie James</h3>
+   <p>Site for a musician and her band, Jessie &amp; The Revolvers: gigs, music, electronic press kit and a QR song-request feature for live shows. Domain, DNS and hosting set up end to end.</p>
+   <div class="btns"><a class="btn" href="https://jessiejames.co.uk">jessiejames.co.uk</a></div>
+  </div>
+  <div class="block">
+   <span class="tag">Studio</span><h3>Human Creation</h3>
+   <p>The studio site, with three complete demo sites (a bakery, an electrician and a pottery), a working contact form, analytics, sitemap and local SEO set up.</p>
+   <div class="btns"><a class="btn" href="https://humancreation.co.uk">humancreation.co.uk</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="experience">
+ <div class="burst" aria-hidden="true"></div>
+ <h2>Experience<sup>04</sup></h2>
+ <div class="block tl">
+  <div><em>2026 – now</em><span>E-commerce Administrator, Tegiwa<small>Product data and listings for a performance car parts retailer. Built the supplier-feed normaliser and Shopify sync tool above.</small></span></div>
+  <div><em>Ongoing</em><span>Founder, Human Creation<small>Websites and digital setup for local small businesses.</small></span></div>
+  <div><em>Before 2026</em><span>SV365 Technologies<small>Worked up from Merchandiser to Technical Services Manager, running technical services across two sites.</small></span></div>
+ </div>
+ <div class="block">
+  <span class="tag">Now</span><h3>Learning in public</h3>
+  <p>Building an object detector for aerial and satellite imagery in PyTorch on my own GPU, writing IoU, NMS and mAP from scratch before using library versions. Results will go here when they’re real.</p>
+ </div>
+</section>
+
+<section class="sec" id="education">
+ <div class="burst" aria-hidden="true"></div>
+ <h2>Education<sup>05</sup></h2>
+ <div class="block tl">
+  <div><em>MSc · Distinction</em><span>Computer Science with AI, Keele University<small>Dissertation graded a First.</small><span class="chips"><span>Applications of AI and Machine Learning</span><span>Mathematics for AI and Data Science</span><span>Statistical Data Analytics and Databases</span><span>Software Engineering with Group Project</span><span>Web Technologies and Security</span><span>User Interaction Design</span><span>Research and Consultancy Skills</span></span></span></div>
+  <div><em>BSc · 2:1</em><span>Computer Science, Keele University<small>Including Advanced Databases, Software Engineering, Computational Intelligence, Digital Forensics and a third-year double project.</small></span></div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <h2>Let’s build something useful.</h2>
+ <p class="lead">Open to data, Python and applied AI roles around Stoke-on-Trent and remote. Send a message and I’ll reply by email.</p>
+ <form class="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" id="cf">
+  <input type="hidden" name="form-name" value="contact">
+  <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+  <label>Name<input name="name" required autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label class="full">Message<textarea name="message" required></textarea></label>
+  <button type="submit">Send message</button><span id="cfmsg" role="status"></span>
+ </form>
+ <footer class="mono"><span>© 2026 Roman Krmicek · Stoke-on-Trent, UK</span><span>Built by hand, no templates</span></footer>
+</section>
+</main>
+
+<script type="text/x-python" id="engine">
+import csv, io, re, json, yaml
+
+def num(v):
+    s = re.sub(r"[^0-9,.\-]", "", str(v))
+    if "," in s and "." not in s:
+        s = s.replace(",", ".")
+    else:
+        s = s.replace(",", "")
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+COND = re.compile(r"^\s*([\w.]+)\s*(==|!=|<=|>=|<|>)\s*(.+?)\s*$")
+
+def matches(row, cond):
+    m = COND.match(str(cond))
+    if not m:
+        raise ValueError(f'can\'t read drop_if rule: {cond}')
+    col, op, val = m.groups()
+    val = val.strip("\"'")
+    cell = row.get(col, "")
+    a, b = num(cell), num(val)
+    if a is not None and b is not None and op in ("<", ">", "<=", ">="):
+        cell, val = a, b
+    return {"==": cell == val, "!=": cell != val, "<": cell < val, ">": cell > val,
+            "<=": cell <= val, ">=": cell >= val}[op]
+
+NUMERIC = ("divide", "multiply", "markup", "round")
+
+def apply(v, rule):
+    if any(k in rule for k in NUMERIC) or rule.get("type") == "number":
+        n = num(v)
+        if n is None:
+            return None
+        if "divide" in rule: n /= float(rule["divide"])
+        if "multiply" in rule: n *= float(rule["multiply"])
+        if "markup" in rule: n *= float(rule["markup"])
+        if "round" in rule: n = round(n, int(rule["round"]))
+        return n
+    v = str(v)
+    for a, b in (rule.get("replace") or {}).items():
+        v = v.replace(str(a), str(b))
+    case = rule.get("case")
+    if case == "title": v = v.title()
+    elif case == "upper": v = v.upper()
+    elif case == "lower": v = v.lower()
+    if "prefix" in rule: v = f'{rule["prefix"]}{v}'
+    return v
+
+def run(csv_text, cfg_text):
+    cfg = yaml.safe_load(cfg_text) or {}
+    reader = csv.DictReader(io.StringIO(csv_text.strip()), delimiter=cfg.get("delimiter", ","))
+    rows = [{(k or "").strip(): (v or "").strip() for k, v in r.items()} for r in reader]
+    cols = reader.fieldnames or []
+    out, warnings, dropped = [], [], 0
+    for field, rule in (cfg.get("map") or {}).items():
+        src = rule if isinstance(rule, str) else (rule or {}).get("from")
+        if src and src not in cols:
+            warnings.append(f'"{field}": column "{src}" is not in the file')
+    for i, r in enumerate(rows, 2):
+        if any(matches(r, c) for c in (cfg.get("drop_if") or [])):
+            dropped += 1
+            continue
+        rec = {}
+        for field, rule in (cfg.get("map") or {}).items():
+            rule = {"from": rule} if isinstance(rule, str) else (rule or {})
+            v = r.get(rule.get("from"), "") if rule.get("from") else rule.get("value", "")
+            if v == "" and "default" in rule:
+                v = rule["default"]
+            v = apply(v, rule) if v != "" else ""
+            if v is None:
+                warnings.append(f'line {i}: "{field}" is not a number')
+                v = ""
+            rec[field] = v
+        for f in cfg.get("required") or []:
+            if rec.get(f) in ("", None):
+                warnings.append(f'line {i}: required field "{f}" is empty')
+        out.append(rec)
+    return json.dumps({"rows": out, "warnings": warnings, "dropped": dropped, "total": len(rows)})
+</script>
+
+<script>
+{
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SECS=[['dissertation','Dissertation'],['data-tools','Data tools'],['web','Web'],['experience','Experience'],['education','Education'],['contact','Contact']];
+document.getElementById('toc').innerHTML=SECS.map(([id,t],i)=>`<li><a href="#${id}">${t}<span>0${i+1}</span></a></li>`).join('');
+const side=document.getElementById('side');side.innerHTML=SECS.map(([id,t])=>`<a href="#${id}" data-id="${id}">${t}<i></i></a>`).join('');
+let seed=11;const R=()=>(seed=(seed*16807)%2147483647)/2147483647;
+document.querySelectorAll('.burst').forEach(el=>{let o='';const cx=300+R()*500,cy=190+R()*110;for(let i=0;i<16;i++){const a=R()*6.283,r=80+R()*320,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.7;o+=`<line x1="${cx}" y1="${cy}" x2="${x.toFixed(0)}" y2="${y.toFixed(0)}" stroke="#86ab9b" stroke-width=".6" opacity=".5"/>`;o+=i%4==0?`<rect x="${(x-4).toFixed(0)}" y="${(y-4).toFixed(0)}" width="8" height="8" fill="#ff6a2b"/>`:`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.5" fill="#bcd3c7"/>`}
+ el.innerHTML=`<svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMid slice"><circle cx="${cx}" cy="${cy}" r="5" fill="none" stroke="#f4f1ea"/>${o}</svg>`});
+
+{const L=[[3,25],[5,75],[3,125],[2,175]];let o='';const pts=L.map(([n,x])=>Array.from({length:n},(_,i)=>[x,50+(i-(n-1)/2)*18]));
+ for(let l=0;l<pts.length-1;l++)for(const a of pts[l])for(const b of pts[l+1])o+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#86ab9b" stroke-width=".7" opacity=".6"/>`;
+ pts.flat().forEach(([x,y],i)=>o+=`<circle cx="${x}" cy="${y}" r="4" fill="${i==10?'#ff6a2b':'#0f4a37'}" stroke="#f4f1ea"/>`);document.getElementById('nn').innerHTML=o}
+// ---------- vending recommender simulation ----------
+{
+const CAT={'Cold drinks':['Smoothie','Milkshake','Iced coffee'],'Hot food':['Pizza slice','Toastie','Soup'],'Bakery':['Muffin','Cookie','Croissant'],'Snacks':['Crisps','Protein bar','Nuts']};
+const catOf={};for(const [c,l] of Object.entries(CAT))l.forEach(i=>catOf[i]=c);
+const ZONES=[['Left',['Smoothie','Milkshake','Crisps']],['Centre',['Pizza slice','Toastie','Protein bar']],['Right',['Muffin','Cookie','Nuts']]];
+const ALL=Object.keys(catOf);const HALF=30;// seconds, interest half-life
+let P,lookZone=-1,lookStart=0,lastT=performance.now();
+const reset=()=>{P={item:{},cat:{},buys:{},seen:{}};lookZone=-1;render();logEl.innerHTML=''};
+const shelf=document.getElementById('shelf'),recsEl=document.getElementById('recs'),logEl=document.getElementById('simlog'),lookEl=document.getElementById('simlook');
+shelf.innerHTML=ZONES.map(([n,items],z)=>`<div class="zone" data-z="${z}"><div class="zl"><span>${n}</span><span>zone ${z+1}</span></div>${items.map(i=>`<div class="item">${i}<small>${catOf[i]}</small></div>`).join('')}<div class="fix"><b></b></div></div>`).join('');
+const zEls=[...shelf.querySelectorAll('.zone')];
+const decay=dt=>{const f=Math.pow(.5,dt/HALF);for(const m of [P.item,P.cat])for(const k in m)m[k]*=f};
+const log=t=>{const d=document.createElement('div');d.innerHTML=t;logEl.prepend(d);while(logEl.children.length>30)logEl.lastChild.remove()};
+const score=i=>{const now=performance.now()/1000;const rec=P.seen[i]!=null?Math.exp(-(now-P.seen[i])/60):0;return 1.0*(P.cat[catOf[i]]||0)+0.6*(P.item[i]||0)+0.8*(P.buys[i]||0)+0.5*rec};
+function render(){const ranked=ALL.map(i=>[i,score(i)]).sort((a,b)=>b[1]-a[1]).slice(0,5);const max=Math.max(1e-6,...ranked.map(r=>r[1]));
+ recsEl.innerHTML=ranked[0][1]<.01?'<li><span style="color:var(--dim)">No profile yet. Look at a shelf.</span><span></span><span></span></li>':ranked.map(([i,s])=>`<li><span>${i} <small style="color:var(--dim)">${catOf[i]}</small></span><span class="bar"><b style="width:${(s/max*100).toFixed(0)}%"></b></span><span class="sc">${s.toFixed(2)}</span></li>`).join('')}
+const start=z=>{if(lookZone===z)return;stop();lookZone=z;lookStart=performance.now();zEls[z].classList.add('look');lookEl.textContent='looking: '+ZONES[z][0].toLowerCase()};
+const stop=()=>{if(lookZone<0)return;const dur=(performance.now()-lookStart)/1000;zEls[lookZone].classList.remove('look');zEls[lookZone].querySelector('.fix b').style.width='0';
+ if(dur>=0.7){const items=ZONES[lookZone][1],now=performance.now()/1000;items.forEach(i=>{P.item[i]=(P.item[i]||0)+dur/items.length;P.cat[catOf[i]]=(P.cat[catOf[i]]||0)+dur/items.length;P.seen[i]=now});log(`<span class="ev">[GAZE]</span> ${ZONES[lookZone][0].toLowerCase()} ${dur.toFixed(1)} s → interest updated`)}
+ else log(`glance ${dur.toFixed(1)} s ignored (under 0.7 s)`);lookZone=-1;lookEl.textContent='not looking';render()};
+zEls.forEach((el,z)=>{el.addEventListener('pointerenter',()=>start(z));el.addEventListener('pointerleave',stop);el.addEventListener('pointerdown',e=>{start(z);try{el.releasePointerCapture(e.pointerId)}catch(_){}});el.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')stop()})});
+document.getElementById('simbuy').onclick=()=>{const top=ALL.map(i=>[i,score(i)]).sort((a,b)=>b[1]-a[1])[0];if(top[1]<.01){log('nothing to buy yet');return}P.buys[top[0]]=(P.buys[top[0]]||0)+1;log(`<span class="ev">[BUY]</span> ${top[0]}`);render()};
+document.getElementById('simreset').onclick=reset;
+const tick=t=>{requestAnimationFrame(tick);const dt=(t-lastT)/1000;lastT=t;if(dt>0&&dt<1)decay(dt);
+ if(lookZone>=0){const d=(t-lookStart)/1000;zEls[lookZone].querySelector('.fix b').style.width=Math.min(100,d/0.7*100)+'%'}
+ if(Math.floor(t/500)!==Math.floor((t-dt*1000)/500))render()};
+reset();requestAnimationFrame(tick);
+}
+
+// ---------- live feednorm demo ----------
+// JavaScript port of the same engine, so the demo answers instantly and still works where Python can't load
+const JS={
+ num(v){let s=String(v).replace(/[^0-9,.\-]/g,'');s=s.includes(',')&&!s.includes('.')?s.replace(',','.'):s.replace(/,/g,'');const n=parseFloat(s);return s===''||isNaN(n)?null:n},
+ matches(row,c){const m=String(c).match(/^\s*([\w.]+)\s*(==|!=|<=|>=|<|>)\s*(.+?)\s*$/);if(!m)throw new Error("can't read drop_if rule: "+c);
+  let [,col,op,val]=m;val=val.replace(/^["']|["']$/g,'');let cell=row[col]??'';const a=JS.num(cell),b=JS.num(val);
+  if(a!==null&&b!==null&&['<','>','<=','>='].includes(op)){cell=a;val=b}
+  return {'==':cell===val,'!=':cell!==val,'<':cell<val,'>':cell>val,'<=':cell<=val,'>=':cell>=val}[op]},
+ apply(v,r){if(['divide','multiply','markup','round'].some(k=>k in r)||r.type==='number'){let n=JS.num(v);if(n===null)return null;
+   if('divide' in r)n/=+r.divide;if('multiply' in r)n*=+r.multiply;if('markup' in r)n*=+r.markup;if('round' in r){const f=10**+r.round;n=Math.round(n*f)/f}return n}
+  v=String(v);for(const [a,b] of Object.entries(r.replace||{}))v=v.split(String(a)).join(String(b));
+  if(r.case==='title')v=v.toLowerCase().replace(/(^|[^\p{L}])(\p{L})/gu,(x,p,c)=>p+c.toUpperCase());else if(r.case==='upper')v=v.toUpperCase();else if(r.case==='lower')v=v.toLowerCase();
+  if('prefix' in r)v=r.prefix+v;return v},
+ run(csvText,cfgText){const cfg=jsyaml.load(cfgText)||{};const d=cfg.delimiter||',';const lines=csvText.trim().split(/\r?\n/);
+  const split=l=>{const o=[];let cur='',q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===d&&!q){o.push(cur);cur=''}else cur+=ch}o.push(cur);return o.map(s=>s.trim())};
+  const cols=lines.length?split(lines[0]):[];const rows=lines.slice(1).filter(l=>l.trim()).map(l=>{const v=split(l);return Object.fromEntries(cols.map((c,i)=>[c,v[i]??'']))});
+  const out=[],warnings=[];let dropped=0;const map=cfg.map||{};
+  for(const [f,rule] of Object.entries(map)){const src=typeof rule==='string'?rule:(rule||{}).from;if(src&&!cols.includes(String(src)))warnings.push(`"${f}": column "${src}" is not in the file`)}
+  rows.forEach((r,i)=>{if((cfg.drop_if||[]).some(c=>JS.matches(r,c))){dropped++;return}const rec={};
+   for(let [f,rule] of Object.entries(map)){rule=typeof rule==='string'?{from:rule}:(rule||{});let v=rule.from?(r[String(rule.from)]??''):(rule.value??'');
+    if(v===''&&'default' in rule)v=rule.default;v=v!==''?JS.apply(v,rule):'';if(v===null){warnings.push(`line ${i+2}: "${f}" is not a number`);v=''}rec[f]=v}
+   for(const f of cfg.required||[])if(rec[f]===''||rec[f]==null)warnings.push(`line ${i+2}: required field "${f}" is empty`);out.push(rec)});
+  return {rows:out,warnings,dropped,total:rows.length}}
+};
+const SAMPLES={
+ a:{csv:`PartNo,Description,TradePrice,Weight_g,Discontinued
+OF-2001,oil filter m20 thread,8.40,180,N
+SH-3310,silicone hose kit 3 piece,41.00,950,N
+BP-1180,front brake pads fast road,36.75,1600,N
+SP-0042,spark plug set of 4,22.10,240,Y
+IC-9001,alloy intercooler core,,5200,N`,
+ cfg:`supplier: supplier_a
+delimiter: ","
+map:
+  sku:       PartNo
+  title:     { from: Description, case: title }
+  price_gbp: { from: TradePrice, markup: 1.35, round: 2 }
+  weight_kg: { from: Weight_g, divide: 1000, round: 2 }
+  vendor:    { value: Supplier A }
+required: [sku, price_gbp]
+drop_if:
+  - Discontinued == "Y"`},
+ b:{csv:`Art.Nr;Bezeichnung;Preis;Gewicht;Status
+7710;KUPPLUNGSSATZ VERSTÄRKT;289,90;6,4;AKTIV
+7722;SCHWUNGRAD LEICHT;412,00;5,1;AKTIV
+7801;ZÜNDKERZE IRIDIUM;11,50;0,1;EOL
+7815;LUFTFILTER SPORT;54,25;0,6;AKTIV`,
+ cfg:`supplier: supplier_b
+delimiter: ";"
+map:
+  sku:       { from: Art.Nr, prefix: "SB-" }
+  title:     { from: Bezeichnung, case: title }
+  # sample EUR to GBP rate, then our markup
+  price_gbp: { from: Preis, multiply: 0.86, markup: 1.4, round: 2 }
+  weight_kg: { from: Gewicht, type: number }
+  vendor:    { value: Supplier B }
+required: [sku, price_gbp]
+drop_if:
+  - Status == "EOL"`}
+};
+const csvin=document.getElementById('csvin'),cfgin=document.getElementById('cfgin'),outtbl=document.getElementById('outtbl'),pystat=document.getElementById('pystat'),warns=document.getElementById('warns'),counts=document.getElementById('counts');
+const seg=[...document.querySelectorAll('#demo .seg button')];
+let py=null,loading=null,started=false;
+const stat=(cls,t)=>{pystat.innerHTML=`<span class="dot ${cls}"></span>${esc(t)}`};
+const pick=k=>{seg.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===k));csvin.value=SAMPLES[k].csv;cfgin.value=SAMPLES[k].cfg;if(started)runEngine()};
+seg.forEach(b=>b.addEventListener('click',()=>pick(b.dataset.s)));
+pick('a');
+const PYV='0.26.4',BASE=`https://cdn.jsdelivr.net/pyodide/v${PYV}/full/`;
+function loadPy(){
+ if(loading)return loading;
+ if(!py)stat('busy','JavaScript port running while Python loads…');
+ const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('timed out')),45000));
+ loading=Promise.race([timeout,new Promise((res,rej)=>{const s=document.createElement('script');s.src=BASE+'pyodide.js';s.onload=res;s.onerror=()=>rej(new Error('blocked'));document.head.appendChild(s)})
+  .then(()=>loadPyodide({indexURL:BASE}))
+  .then(async p=>{await p.loadPackage('pyyaml');p.runPython(document.getElementById('engine').textContent);return p})])
+  .then(p=>{py=p;stat('ok','Python '+p.runPython('import sys; sys.version.split()[0]')+' running in your browser (Pyodide)');runEngine()})
+  .catch(e=>{stat('ok','Running the JavaScript port of the engine (Python unavailable here: '+e.message+')')});
+ return loading;
+}
+function runEngine(){
+ started=true;if(!py)loadPy();
+ try{
+  if(!py&&typeof jsyaml==='undefined')throw new Error('Loading…');
+  const r=py?JSON.parse(py.globals.get('run')(csvin.value,cfgin.value)):JS.run(csvin.value,cfgin.value);
+  const cols=r.rows.length?Object.keys(r.rows[0]):[];
+  outtbl.innerHTML=r.rows.length?`<table><thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.rows.map(row=>`<tr>${cols.map(c=>{const v=row[c];return `<td class="${typeof v==='number'?'n':''}">${v===''?'<span class="warn">—</span>':esc(typeof v==='number'&&c.startsWith('price')?v.toFixed(2):v)}</td>`}).join('')}</tr>`).join('')}</tbody></table>`:'<div class="empty">No rows came out. Check the delimiter and the column names in the config.</div>';
+  counts.textContent=`${r.total} in · ${r.rows.length} out · ${r.dropped} dropped`;
+  warns.textContent=r.warnings.length?`${r.warnings.length} warning${r.warnings.length>1?'s':''}: ${r.warnings.slice(0,3).join(' · ')}${r.warnings.length>3?' …':''}`:'';
+ }catch(e){outtbl.innerHTML=`<div class="empty warn">${esc(String(e.message||e).trim().split('\n').filter(Boolean).pop())}</div>`;counts.textContent='';warns.textContent=''}
+}
+document.getElementById('runbtn').addEventListener('click',runEngine);
+let tmr;[csvin,cfgin].forEach(t=>t.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(runEngine,350)}));
+const demoObs=new IntersectionObserver(([e])=>{if(e.isIntersecting){runEngine();demoObs.disconnect()}},{rootMargin:'300px'});
+demoObs.observe(document.getElementById('demo'));
+
+// ---------- contact form (Netlify Forms) ----------
+const cf=document.getElementById('cf'),cfmsg=document.getElementById('cfmsg');
+cf.addEventListener('submit',async e=>{e.preventDefault();cfmsg.textContent='Sending…';
+ try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(cf)).toString()});
+  if(!r.ok)throw 0;cf.reset();cfmsg.textContent='Thanks. I’ll reply by email.'}catch(_){cfmsg.textContent='That didn’t send. Please try again in a moment.'}});
+
+// ---------- skills graph ----------
+const map=document.getElementById('map'),cv=document.getElementById('mapcv'),ctx=cv.getContext('2d');
+const PROJ=[['diss','Vending dissertation','dissertation',['Python','Computer vision','OpenCV','Recommender systems','Privacy by design','Machine learning']],
+ ['feednorm','feednorm','data-tools',['Python','YAML','Data cleaning','E-commerce']],
+ ['shopify','Shopify sync','data-tools',['Python','REST APIs','Shopify','E-commerce']],
+ ['xrp','XRP tracker','data-tools',['Python','REST APIs','SQLite','Time series']],
+ ['jessie','Jessie James site','web',['HTML & CSS','JavaScript','Design','Netlify']],
+ ['hc','Human Creation','web',['HTML & CSS','JavaScript','Design','Netlify','SEO']],
+ ['msc','MSc modules','education',['Machine learning','Statistics','SQL','Software engineering']],
+ ['svc','Technical services','experience',['Team leadership','Process improvement']]];
+const nodes=[],edges=[],by={};
+PROJ.forEach(([id,label,sec])=>{const n={id,label,sec,p:1,deg:0};nodes.push(n);by[id]=n});
+PROJ.forEach(([id,,,sk])=>sk.forEach(s=>{if(!by['s:'+s]){const n={id:'s:'+s,label:s,p:0,deg:0};nodes.push(n);by[n.id]=n}const a=by[id],b=by['s:'+s];a.deg++;b.deg++;edges.push([a,b])}));
+const nbr=new Map(nodes.map(n=>[n,new Set()]));edges.forEach(([a,b])=>{nbr.get(a).add(b);nbr.get(b).add(a)});
+let W=0,H=0,dpr=1,small=false,init=false;
+function size(){const w=map.clientWidth,h=map.clientHeight;if(!w||!h)return;dpr=Math.min(2,devicePixelRatio||1);cv.width=w*dpr;cv.height=h*dpr;small=w<560;
+ if(!init){nodes.forEach((n,i)=>{const a=i/nodes.length*6.283,r=(n.p?.22:.38)*Math.min(w,h);n.x=w/2+Math.cos(a)*r*(w/h>1.3?1.4:1);n.y=h/2+Math.sin(a)*r;n.vx=n.vy=0});init=true}else nodes.forEach(n=>{n.x*=w/W;n.y*=h/H});W=w;H=h}
+new ResizeObserver(size).observe(map);
+const m={x:-1e4,y:-1e4,in:false};let drag=null,downAt=null,hover=null,auto=0,lastAuto=0,parts=[];
+function sim(){const k=Math.min(W,H),rest=k*(small?.14:.12),rep=k*k*(small?.012:.02);
+ for(let i=0;i<nodes.length;i++){const a=nodes[i];for(let j=i+1;j<nodes.length;j++){const b=nodes[j];let dx=a.x-b.x,dy=a.y-b.y,d2=dx*dx+dy*dy||.01;if(d2>k*k*.5)continue;const f=rep/d2/Math.sqrt(d2);a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f}}
+ edges.forEach(([a,b])=>{const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,f=(d-rest)*.012;a.vx+=dx/d*f;a.vy+=dy/d*f;b.vx-=dx/d*f;b.vy-=dy/d*f});
+ const ax=W/(W+H)*2,ay=H/(W+H)*2;
+ nodes.forEach(n=>{n.vx+=(W/2-n.x)*.0016*ay;n.vy+=(H/2-n.y)*.0016*ax;if(!reduce){n.vx+=(Math.random()-.5)*.08;n.vy+=(Math.random()-.5)*.08}
+  if(m.in&&!drag){const dx=n.x-m.x,dy=n.y-m.y,d=Math.hypot(dx,dy);if(d<80&&d>18&&n!==hover){const f=(1-d/80)*.5;n.vx+=dx/d*f;n.vy+=dy/d*f}}
+  n.vx*=.86;n.vy*=.86;if(n===drag)return;n.x+=n.vx;n.y+=n.vy;const pad=n.p?70:34;n.x=Math.max(pad,Math.min(W-pad,n.x));n.y=Math.max(24,Math.min(H-44,n.y))})}
+const nearest=(x,y,r)=>{let b=null,bd=r;nodes.forEach(n=>{const d=Math.hypot(n.x-x,n.y-y);if(d<bd){bd=d;b=n}});return b};
+function frame(t){requestAnimationFrame(frame);if(!W)return;sim();
+ let focus=drag||hover;if(!focus&&!m.in&&!reduce){if(t-lastAuto>2600){lastAuto=t;auto=(auto+1)%PROJ.length}focus=nodes[auto]}
+ const lit=focus?new Set([focus,...nbr.get(focus)]):null;
+ if(focus&&!reduce&&Math.random()<.3){const l=[...nbr.get(focus)];const o=l[(Math.random()*l.length)|0];if(o)parts.push({a:focus,b:o,u:0})}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#05211a';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='rgba(244,241,234,.035)';ctx.lineWidth=1;ctx.beginPath();for(let x=0;x<W;x+=40){ctx.moveTo(x+.5,0);ctx.lineTo(x+.5,H)}for(let y=0;y<H;y+=40){ctx.moveTo(0,y+.5);ctx.lineTo(W,y+.5)}ctx.stroke();
+ if(m.in&&!drag)nodes.forEach(n=>{const d=Math.hypot(n.x-m.x,n.y-m.y);if(d<130){ctx.strokeStyle=`rgba(255,106,43,${(1-d/130)*.35})`;ctx.beginPath();ctx.moveTo(m.x,m.y);ctx.lineTo(n.x,n.y);ctx.stroke()}});
+ edges.forEach(([a,b])=>{const on=lit&&(a===focus||b===focus);ctx.strokeStyle=on?'#ff6a2b':lit?'rgba(188,211,199,.07)':'rgba(188,211,199,.2)';ctx.lineWidth=on?1.5:1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()});
+ parts=parts.filter(p=>(p.u+=.03)<1);parts.forEach(p=>{ctx.globalAlpha=Math.sin(p.u*Math.PI);ctx.fillStyle='#ffc9ad';ctx.beginPath();ctx.arc(p.a.x+(p.b.x-p.a.x)*p.u,p.a.y+(p.b.y-p.a.y)*p.u,2,0,6.3);ctx.fill()});ctx.globalAlpha=1;
+ nodes.forEach(n=>{const dim=lit&&!lit.has(n),on=n===focus;ctx.globalAlpha=dim?.28:1;
+  if(n.p){const s=on?11:8;ctx.fillStyle=on?'#ff6a2b':'#155a44';ctx.strokeStyle=on?'#ff6a2b':'#f4f1ea';ctx.lineWidth=1.5;ctx.fillRect(n.x-s,n.y-s,s*2,s*2);ctx.strokeRect(n.x-s,n.y-s,s*2,s*2);
+   ctx.font='600 12px "JetBrains Mono",monospace';const tw=ctx.measureText(n.label).width;const lx=Math.min(n.x+16,W-tw-6);ctx.fillStyle='rgba(5,33,26,.75)';ctx.fillRect(lx-3,n.y-19,tw+6,16);ctx.fillStyle='#f4f1ea';ctx.fillText(n.label,lx,n.y-7)}
+  else{const r=2.5+n.deg*1.1,l=lit&&lit.has(n);ctx.fillStyle=on||l?'#ffc9ad':'#bcd3c7';ctx.beginPath();ctx.arc(n.x,n.y,on?r+2:r,0,6.3);ctx.fill();
+   if(!small||l||n.deg>2){ctx.font='11px "JetBrains Mono",monospace';ctx.fillStyle=l?'#ffc9ad':'#86ab9b';ctx.fillText(n.label,n.x+r+5,n.y+4)}}});
+ ctx.globalAlpha=1}
+requestAnimationFrame(frame);
+const loc=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointermove',e=>{const [x,y]=loc(e);m.x=x;m.y=y;m.in=true;if(drag){drag.x=x;drag.y=y;drag.vx=drag.vy=0;if(downAt&&Math.hypot(x-downAt[0],y-downAt[1])>5)downAt.moved=true}else{hover=nearest(x,y,small?26:22);cv.style.cursor=hover?(hover.p?'pointer':'grab'):'default'}});
+cv.addEventListener('pointerleave',()=>{m.in=false;m.x=m.y=-1e4;if(!drag)hover=null});
+cv.addEventListener('pointerdown',e=>{const [x,y]=loc(e);const n=nearest(x,y,small?30:24);if(!n)return;drag=n;hover=n;downAt=[x,y];cv.style.cursor='grabbing';try{cv.setPointerCapture(e.pointerId)}catch(_){}});
+cv.addEventListener('pointerup',e=>{const n=drag;drag=null;if(n&&downAt&&!downAt.moved&&n.p)document.getElementById(n.sec).scrollIntoView({behavior:reduce?'auto':'smooth'});downAt=null;if(e.pointerType!=='mouse'){m.in=false;hover=null}});
+
+// ---------- side index ----------
+const links=[...side.querySelectorAll('a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(l=>l.classList.toggle('on',l.dataset.id===e.target.id))}),{rootMargin:'-25% 0px -70% 0px'});
+SECS.forEach(([id])=>{const el=document.getElementById(id);if(el)io.observe(el)});
+new IntersectionObserver(([e])=>side.classList.toggle('shown',!e.isIntersecting),{threshold:.15}).observe(document.getElementById('top'));
+}
+</script>
+</body>
+</html>
