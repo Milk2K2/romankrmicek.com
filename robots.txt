@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://romankrmicek.com/sitemap.xml
