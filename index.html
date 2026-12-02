@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman Krmicek — Python, data and computer vision</title>
+<meta name="description" content="Roman Krmicek: MSc Computer Science with AI (Distinction), Keele. Python data tooling, computer vision and web development in Stoke-on-Trent.">
+<link rel="canonical" href="https://romankrmicek.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://romankrmicek.com/">
+<meta property="og:title" content="Roman Krmicek — Python, data and computer vision">
+<meta property="og:description" content="MSc Computer Science with AI (Distinction). A face- and gaze-aware vending prototype, supplier-feed tooling you can run in the browser, and sites for local businesses.">
+<meta property="og:image" content="https://romankrmicek.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f4a37">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Roman Krmicek","url":"https://romankrmicek.com/","jobTitle":"E-commerce Administrator","worksFor":{"@type":"Organization","name":"Tegiwa"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Keele University"},"address":{"@type":"PostalAddress","addressLocality":"Stoke-on-Trent","addressCountry":"GB"},"sameAs":["https://www.linkedin.com/in/roman-krmicek-5ab008192/"],"knowsAbout":["Python","Computer vision","Machine learning","Data engineering","Web development"]}</script>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="in">
+ <a class="brand" href="#top">Roman Krmicek <span>Portfolio</span></a>
+ <span class="sp"></span>
+ <a class="plain" href="#dissertation">Dissertation</a>
+ <a class="plain" href="#data-tools">Live demo</a>
+ <a class="plain" href="https://www.linkedin.com/in/roman-krmicek-5ab008192/">LinkedIn</a>
+ <a class="cta" href="#contact">Get in touch</a>
+</div></header>
+
+<div class="hero" id="top">
+ <div class="word" aria-hidden="true"><b>Roman</b><small>Python · data · computer vision · Stoke-on-Trent</small></div>
+ <div class="cards mono">
+  <div class="card"><h1>Roman Krmicek</h1><p class="who">MSc Computer Science with AI. I build Python tools that clean up messy data, and prototypes that see.</p></div>
+  <div class="card"><ol id="toc"></ol></div>
+  <div class="card stat"><b>Distinction</b><span>MSc Computer Science with AI, Keele</span></div>
+  <div class="card stat"><b>First</b><span>MSc dissertation: face and gaze-aware vending prototype</span></div>
+  <div class="card grow stat"><svg viewBox="0 0 200 100" aria-hidden="true" style="flex:1;width:100%;min-height:70px;margin-bottom:8px" id="nn"></svg><b>0.12 s</b><span>full vision loop per frame on a CPU, no GPU</span></div>
+ </div>
+ <div class="map" id="map" aria-label="Interactive graph of projects and the skills each uses">
+  <canvas id="mapcv"></canvas>
+  <div class="hint mono"><span><i></i>projects</span><span><i class="d"></i>skills</span><span>hover to trace · drag a node · click a project</span></div>
+ </div>
+</div>
+
+<nav class="side mono" id="side" aria-label="Sections"></nav>
+
+<main id="main">
+
+<section class="sec" id="dissertation">
+ <div class="burst" aria-hidden="true"></div>
+ <h2>Dissertation<sup>01</sup></h2>
+ <p class="intro">A vending machine that recognises a returning customer, watches which shelf they look at, and suggests something they’re likely to want. Built in Python on an ordinary webcam and CPU. Graded a First.</p>
+
+ <div class="block">
+  <div class="split">
+   <div>
+    <span class="tag">MSc Project · Keele University · 2025</span>
+    <h3>AI-powered personalised vending machine</h3>
+    <p>Vending machines treat everyone the same. The question was whether real-time personalisation, the kind online shops take for granted, could run on <strong>cheap hardware with no cloud</strong>.</p>
+    <p>Three modules run in one loop. Face recognition encodes each face as a 128-dimension vector and matches returning users by distance. Gaze tracking splits the shelf into left, centre and right, and only counts a look after <strong>0.7 seconds</strong> so glances don’t trigger anything. A recommender turns those looks into interest scores that decay over time and ranks products by category interest, direct attention, purchase history and recency.</p>
+    <div class="btns"><a class="btn hot" href="#sim">Try the recommender</a><a class="btn" href="/assets/dissertation-poster.pdf">Project poster (PDF)</a></div>
+   </div>
+   <figure class="fig">
+    <svg viewBox="0 0 600 330" role="img" aria-label="Pipeline: webcam to face recognition and gaze tracking, into the recommender with local profiles, out to a product suggestion">
+     <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#86ab9b"/></marker></defs>
+     <g font-family="JetBrains Mono, monospace" font-size="12" fill="#f4f1ea">
+      <rect x="8" y="135" width="92" height="60" rx="8" fill="none" stroke="#f4f1ea"/><text x="54" y="161" text-anchor="middle">Webcam</text><text x="54" y="178" text-anchor="middle" fill="#86ab9b" font-size="10.5">frames</text>
+      <rect x="138" y="40" width="164" height="78" rx="8" fill="#155a44"/><text x="220" y="66" text-anchor="middle">Face recognition</text><text x="220" y="85" text-anchor="middle" fill="#bcd3c7" font-size="10.5">128-d encoding</text><text x="220" y="101" text-anchor="middle" fill="#bcd3c7" font-size="10.5">match ≤ 0.50 distance</text>
+      <rect x="138" y="212" width="164" height="78" rx="8" fill="#155a44"/><text x="220" y="238" text-anchor="middle">Gaze tracking</text><text x="220" y="257" text-anchor="middle" fill="#bcd3c7" font-size="10.5">left · centre · right</text><text x="220" y="273" text-anchor="middle" fill="#bcd3c7" font-size="10.5">fixation ≥ 0.7 s</text>
+      <rect x="340" y="112" width="160" height="104" rx="8" fill="#ff6a2b"/><text x="420" y="142" text-anchor="middle" fill="#1a0b04" font-weight="600">Recommender</text><text x="420" y="162" text-anchor="middle" fill="#1a0b04" font-size="10.5">decaying interest</text><text x="420" y="178" text-anchor="middle" fill="#1a0b04" font-size="10.5">category · item</text><text x="420" y="194" text-anchor="middle" fill="#1a0b04" font-size="10.5">history · recency</text>
+      <rect x="356" y="252" width="128" height="52" rx="8" fill="none" stroke="#86ab9b" stroke-dasharray="4 4"/><text x="420" y="274" text-anchor="middle" font-size="11">Local profiles</text><text x="420" y="291" text-anchor="middle" fill="#86ab9b" font-size="10.5">JSON + CSV logs</text>
+      <rect x="520" y="134" width="74" height="60" rx="8" fill="none" stroke="#f4f1ea"/><text x="557" y="160" text-anchor="middle" font-size="11">Product</text><text x="557" y="176" text-anchor="middle" font-size="11">pick</text>
+     </g>
+     <g stroke="#86ab9b" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+      <path d="M100 155 C120 140 120 90 136 82"/><path d="M100 175 C120 190 120 245 136 250"/>
+      <path d="M302 79 C324 79 324 140 338 148"/><path d="M302 251 C324 251 324 190 338 182"/>
+      <path d="M420 216 L420 250"/><path d="M500 164 L518 164"/>
+     </g>
+    </svg>
+    <figcaption>System architecture, redrawn from the dissertation. Everything runs locally; no frames leave the machine.</figcaption>
+   </figure>
+  </div>
+ </div>
+
+ <div class="kv">
+  <div><b>≈80%</b><span>face recognition accuracy in controlled tests (target ≥80%)</span></div>
+  <div><b>≈70%</b><span>gaze direction accuracy, left / centre / right (target ≥70%)</span></div>
+  <div><b>0.03 s</b><span>face recognition per frame, about 33 FPS</span></div>
+  <div><b>0.12 s</b><span>full loop per frame, about 8 FPS, against a 5 s target</span></div>
+  <div><b>&lt;35%</b><span>CPU on an i7-9700K, 1.2 GB RAM, no GPU</span></div>
+ </div>
+
+ <div class="block" id="sim">
+  <div class="demohead">
+   <div><span class="tag">Interactive · runs in your browser</span><h3>The recommender, without the camera</h3>
+   <p>Hover over a shelf (or hold your finger on it) to “look” at it. A look counts after 0.7 s, interest builds with how long you look and fades over time, and the ranking blends category interest, the item itself, purchases and recency. Simplified from the dissertation’s scoring, with a sample catalogue.</p></div>
+   <div class="seg"><button type="button" id="simbuy">Buy top pick</button><button type="button" id="simreset">Reset profile</button></div>
+  </div>
+  <div class="sim">
+   <div class="shelf" id="shelf"></div>
+   <div class="recs" aria-live="polite"><div class="who"><span>user: returning customer</span><span id="simlook">not looking</span></div><ol id="recs"></ol><div class="log" id="simlog"></div></div>
+  </div>
+ </div>
+
+ <div class="cols3 block">
+  <div><h4>Privacy by design</h4><p>Faces of the researcher and consenting family only, processed and stored locally, deleted after evaluation. GDPR and ethics checklist approved before any data was collected.</p></div>
+  <div><h4>What tuning fixed</h4><p>Dropping the match threshold from 0.60 to 0.50 kept people recognised when they turned their head. Downscaling frames cut the pixels processed by about 75%, and buffered logging removed latency spikes.</p></div>
+  <div><h4>What I’d change</h4><p>Rightward looks registered less reliably than leftward ones. Next time: a per-user calibration step and head-pose estimation, plus a mode that shows the exact item looked at, not only related ones.</p></div>
+ </div>
+</section>
+
+<section class="sec" id="data-tools">
+ <div class="burst" aria-hidden="true"></div>
+ <h2>Data tools<sup>02</sup></h2>
+ <p class="intro">At Tegiwa, a performance car parts retailer, every supplier sends product data in a different shape. These are the tools I built to make it one shape and get it into the shop.</p>
+
+ <div class="block" id="demo">
+  <div class="demohead">
+   <div><span class="tag">Live · runs in your browser</span><h3>feednorm</h3>
+   <p>One engine, one small YAML config per supplier. A new supplier means writing a config, not new code. Pick a sample supplier, edit the data or the config, and watch the output change. This is a cut-down version of the engine with made-up sample data.</p></div>
+   <div class="seg" role="group" aria-label="Sample supplier"><button type="button" data-s="a" aria-pressed="true">Supplier A · CSV</button><button type="button" data-s="b" aria-pressed="false">Supplier B · semicolons, euros</button></div>
+  </div>
+  <div class="panes">
+   <div class="pane"><label for="csvin"><span>supplier_feed.csv</span><span>raw</span></label><textarea id="csvin" spellcheck="false"></textarea></div>
+   <div class="pane"><label for="cfgin"><span>config.yaml</span><span>edit me</span></label><textarea id="cfgin" spellcheck="false"></textarea></div>
+   <div class="pane out"><div class="lab"><span>normalised output</span><span id="counts"></span></div><div class="tbl" id="outtbl"><div class="empty">Starting the engine…</div></div></div>
+  </div>
+  <div class="status"><span id="pystat"><span class="dot"></span>Engine not started</span><button class="btn hot" type="button" id="runbtn">Run engine</button><span id="warns" class="warn"></span></div>
+ </div>
+
+ <div class="cols2">
+  <div class="block">
+   <span class="tag">Python · Shopify Admin API</span><h3>Shopify sync tool</h3>
+   <p>Takes feednorm’s clean output and pushes it into the live Shopify store, so price and product updates that used to be done one by one in the admin go through in bulk, the same way every time.</p>
+   <ul class="ticks"><li><b>Input:</b> normalised product rows from feednorm</li><li><b>Output:</b> created and updated products in the live store</li><li><b>Replaces:</b> manual edits in the Shopify admin</li></ul>
+  </div>
+  <div class="block">
+   <span class="tag">Python standard library · SQLite · REST</span><h3>XRP price tracker</h3>
+   <p>A personal project collecting market data so a prediction model can be tested properly later, not on a few days of numbers.</p>
+   <ul class="ticks"><li><b>Collects</b> candles at five intervals from a public exchange API into SQLite, with idempotent upserts</li><li><b>Adds</b> news headlines and alert rules on every pass</li><li><b>Serves</b> a local dashboard and a baseline to beat before any model</li></ul>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="web">
+ <div class="burst" aria-hidden="true"></div>
+ <h2>Web<sup>03</sup></h2>
+ <p class="intro">I run Human Creation, building websites for small businesses around Stoke-on-Trent. Hand-written HTML, CSS and JavaScript, deployed on Netlify.</p>
+ <div class="cols2">
+  <div class="block">
+   <span class="tag">Live client site</span><h3>Jessie James</h3>
+   <p>Site for a musician and her band, Jessie &amp; The Revolvers: gigs, music, electronic press kit and a QR song-request feature for live shows. Domain, DNS and hosting set up end to end.</p>
+   <div class="btns"><a class="btn" href="https://jessiejames.co.uk">jessiejames.co.uk</a></div>
+  </div>
+  <div class="block">
+   <span class="tag">Studio</span><h3>Human Creation</h3>
+   <p>The studio site, with three complete demo sites (a bakery, an electrician and a pottery), a working contact form, analytics, sitemap and local SEO set up.</p>
+   <div class="btns"><a class="btn" href="https://humancreation.co.uk">humancreation.co.uk</a></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="experience">
+ <div class="burst" aria-hidden="true"></div>
+ <h2>Experience<sup>04</sup></h2>
+ <div class="block tl">
+  <div><em>2026 – now</em><span>E-commerce Administrator, Tegiwa<small>Product data and listings for a performance car parts retailer. Built the supplier-feed normaliser and Shopify sync tool above.</small></span></div>
+  <div><em>Ongoing</em><span>Founder, Human Creation<small>Websites and digital setup for local small businesses.</small></span></div>
+  <div><em>Before 2026</em><span>SV365 Technologies<small>Worked up from Merchandiser to Technical Services Manager, running technical services across two sites.</small></span></div>
+ </div>
+ <div class="block">
+  <span class="tag">Now</span><h3>Learning in public</h3>
+  <p>Building an object detector for aerial and satellite imagery in PyTorch on my own GPU, writing IoU, NMS and mAP from scratch before using library versions. Results will go here when they’re real.</p>
+ </div>
+</section>
+
+<section class="sec" id="education">
+ <div class="burst" aria-hidden="true"></div>
+ <h2>Education<sup>05</sup></h2>
+ <div class="block tl">
+  <div><em>MSc · Distinction</em><span>Computer Science with AI, Keele University<small>Dissertation graded a First.</small><span class="chips"><span>Applications of AI and Machine Learning</span><span>Mathematics for AI and Data Science</span><span>Statistical Data Analytics and Databases</span><span>Software Engineering with Group Project</span><span>Web Technologies and Security</span><span>User Interaction Design</span><span>Research and Consultancy Skills</span></span></span></div>
+  <div><em>BSc · 2:1</em><span>Computer Science, Keele University<small>Including Advanced Databases, Software Engineering, Computational Intelligence, Digital Forensics and a third-year double project.</small></span></div>
+ </div>
+</section>
+
+<section class="contact" id="contact">
+ <h2>Let’s build something useful.</h2>
+ <p class="lead">Open to data, Python and applied AI roles around Stoke-on-Trent and remote. Send a message and I’ll reply by email, or find me on LinkedIn.</p>
+ <div class="btns" style="margin:-12px 0 26px"><a class="btn" href="https://www.linkedin.com/in/roman-krmicek-5ab008192/">linkedin.com/in/roman-krmicek</a></div>
+ <form class="cf" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" id="cf">
+  <input type="hidden" name="form-name" value="contact">
+  <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+  <label>Name<input name="name" required autocomplete="name"></label>
+  <label>Email<input name="email" type="email" required autocomplete="email"></label>
+  <label class="full">Message<textarea name="message" required></textarea></label>
+  <button type="submit">Send message</button><span id="cfmsg" role="status"></span>
+ </form>
+ <footer class="mono"><span>© 2026 Roman Krmicek · Stoke-on-Trent, UK</span><span>Built by hand, no templates</span></footer>
+</section>
+</main>
+
+
+<script src="/js/main.js" defer></script>
+<script src="/js/recommender.js" defer></script>
+<script src="/js/feednorm.js" defer></script>
+</body>
+</html>
